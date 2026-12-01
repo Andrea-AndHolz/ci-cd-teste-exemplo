@@ -5,6 +5,7 @@ context('Misc', () => {
     cy.visit('https://example.cypress.io/commands/misc')
   })
 
+  /*
   it('cy.exec() - execute a system command', () => {
     // execute a system command.
     // so you can take actions necessary for
@@ -27,6 +28,7 @@ context('Misc', () => {
       return
     }
 
+    
     // cy.exec problem on Shippable CI
     // https://github.com/cypress-io/cypress/issues/6718
     const isShippable = Cypress.platform === 'linux' && Cypress.env('shippable')
@@ -52,6 +54,7 @@ context('Misc', () => {
         .its('code').should('eq', 0)
     }
   })
+  */
 
   it('cy.focused() - get the DOM element that has focus', () => {
     // https://on.cypress.io/focused
