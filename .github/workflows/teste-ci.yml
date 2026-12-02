@@ -14,7 +14,7 @@ jobs:
     - name: Use Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '18'
+        node-version: '24'
         cache: 'npm'
     - name: Instalar Dependencias
       run: npm install
@@ -22,3 +22,11 @@ jobs:
     - name: Executar testes
       run: npm test
 
+    - name: Gerar Relatório Allure
+      run: npm run report:generate
+
+    - name: Publicar Relatório no GitHub Pages
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./public
