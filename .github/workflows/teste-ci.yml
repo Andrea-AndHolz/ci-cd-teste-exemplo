@@ -6,16 +6,20 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
    
     steps:
     - uses: actions/checkout@v4
+
     - name: Use Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '20'
         cache: 'npm'
+
     - name: Instalar Dependencias
       run: npm install
 
@@ -23,11 +27,24 @@ jobs:
       run: npm test
 
     - name: Gerar Relatório Allure
+      if: always()
       run: npm run report:generate
 
+
+    - name: Upload Relatório Allure
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: ./public
+        retention-days: 20
+
+
+        
+
     - name: Publicar Relatório no GitHub Pages
+      if: always() && github.ref == 'refs/heads/main'
       uses: peaceiris/actions-gh-pages@v4
-      if: github.ref == 'refs/heads/main'
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./public
